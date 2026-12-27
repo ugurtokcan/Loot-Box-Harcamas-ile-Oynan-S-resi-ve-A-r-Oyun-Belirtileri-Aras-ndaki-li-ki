@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/proj
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 6 items
+
+tests/test_analiz.py::test_grup_ayrimi_ve_ozet PASSED                    [ 16%]
+tests/test_analiz.py::test_eksik_sutun_hata_verir PASSED                 [ 33%]
+tests/test_analiz.py::test_mann_whitney_bilinen_ornek PASSED             [ 50%]
+tests/test_analiz.py::test_kendall_tam_iliski PASSED                     [ 66%]
+tests/test_analiz.py::test_urn_sutunu_atilir PASSED                      [ 83%]
+tests/test_analiz.py::test_kendall_eksik_degeri_atar PASSED              [100%]
+
+============================== 6 passed in 1.23s ===============================
