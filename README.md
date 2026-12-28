@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36924318/README.md)
+
 # Loot Box Harcaması ve Oynanış Süresi İlişkisi
 
 Bu proje, dijital oyunlardaki **loot box** (rastgele ödül kutusu) harcaması ile oyuncuların **günlük oynanış süresi** ve **aşırı oyun belirtileri** arasındaki ilişkiyi incelemektedir. Çalışmada yeni veri toplanmaz; daha önce yayımlanmış açık erişimli bir anket verisi Python ile ikincil analize tabi tutulur ve bulgular literatürdeki çalışmalarla kıyaslanır.
