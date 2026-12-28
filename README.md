@@ -1,4 +1,3 @@
-
 # Loot Box Harcaması ve Oynanış Süresi İlişkisi
 
 Bu proje, dijital oyunlardaki **loot box** (rastgele ödül kutusu) harcaması ile oyuncuların **günlük oynanış süresi** ve **aşırı oyun belirtileri** arasındaki ilişkiyi incelemektedir. Çalışmada yeni veri toplanmaz; daha önce yayımlanmış açık erişimli bir anket verisi Python ile ikincil analize tabi tutulur ve bulgular literatürdeki çalışmalarla kıyaslanır.
@@ -40,7 +39,7 @@ Etchells, Morgan ve Quintana (2022) tarafından toplanan ve OSF'de açık erişi
 - OSF: https://osf.io/2zhrm
 - DOI: 10.17605/OSF.IO/2ZHRM
 
-OSF sayfasında veri için lisans belirtilmediğinden **ham veri bu depoda bulunmaz**. Analiz için `LootboxOSFdata.csv` dosyasını OSF'den kendiniz indirmeniz gerekir. Katılımcı kimlik numarası sütunu (`URN`) analiz öncesinde veriden çıkarılır; katılımcıları tanımlamaya yönelik hiçbir işlem yapılmaz.
+**Ham veri bu depoda bulunmaz**. Analiz için `LootboxOSFdata.csv` dosyasını OSF'den kendiniz indirmeniz gerekir. Katılımcı kimlik numarası sütunu (`URN`) analiz öncesinde veriden çıkarılır; katılımcıları tanımlamaya yönelik hiçbir işlem yapılmaz.
 
 ## Kurulum ve çalıştırma
 
