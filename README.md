@@ -1,45 +1,102 @@
+[README.md](https://github.com/user-attachments/files/36924318/README.md)
 # Loot Box Harcaması ve Oynanış Süresi İlişkisi
 
-Bu proje, dijital oyunlardaki **loot box** (rastgele ödül kutusu) harcaması ile oyuncuların **günlük oynanış süresi** ve **aşırı oyun belirtileri** arasındaki ilişkiyi incelemektedir. Çalışmada yeni veri toplanmaz; daha önce yayımlanmış bir anket verisi Python ile ikincil analize tabi tutulur ve bulgular literatürdeki çalışmalarla kıyaslanır.
+Bu proje, dijital oyunlardaki **loot box** (rastgele ödül kutusu) harcaması ile oyuncuların **günlük oynanış süresi** ve **aşırı oyun belirtileri** arasındaki ilişkiyi incelemektedir. Çalışmada yeni veri toplanmaz; daha önce yayımlanmış açık erişimli bir anket verisi Python ile ikincil analize tabi tutulur ve bulgular literatürdeki çalışmalarla kıyaslanır.
+
+Bağlantılar: [Google Colab not defteri](https://colab.research.google.com/drive/1LRVrBwoAgUSFyDh3-xxNLihFjLF2CZ3f?usp=sharing) · [Veri kaynağı (OSF)](https://osf.io/2zhrm)
 
 ## Araştırma soruları ve hipotezler
 
-| Kod | Hipotez |
-|---|---|
-| H1 | Loot box'a para harcayan oyuncuların günlük oyun süresi, harcamayanlardan yüksektir. |
-| H2 | Loot box harcaması ile günlük oyun süresi arasında pozitif bir ilişki vardır. |
-| H3 | Bu ilişki, yaş, gelir ve aşırı oyun skoru kontrol edildiğinde de sürer. |
-| H4 | Loot box harcaması ile problemli kumar skoru arasında pozitif ilişki vardır. |
-| H5 | Loot box harcaması ile aşırı oyun skoru arasında pozitif ilişki vardır. |
+| Kod | Hipotez | Test |
+|---|---|---|
+| H1 | Loot box'a para harcayan oyuncuların günlük oyun süresi, harcamayanlardan yüksektir. | Mann-Whitney U |
+| H2 | Loot box harcaması ile günlük oyun süresi arasında pozitif bir ilişki vardır. | Kendall tau-b |
+| H3 | Bu ilişki, yaş, gelir, kullanılabilir gelir ve aşırı oyun skoru kontrol edildiğinde de sürer. | Çoklu doğrusal regresyon (HC3) |
+| H4 | Loot box harcaması ile problemli kumar skoru arasında pozitif ilişki vardır. | Kendall tau-b |
+| H5 | Loot box harcaması ile aşırı oyun skoru arasında pozitif ilişki vardır. | Kendall tau-b |
+
+H1–H3 projenin yeni katkısıdır (oynanış süresi); H4–H5 ise bulguların literatürle kıyaslanmasını sağlar. Veri kesitsel ve öz bildirime dayalı olduğu için sonuçlar **ilişki** olarak yorumlanır, nedensellik iddia edilmez.
+
+## Sonuçlar
+
+| Hipotez | Sonuç | Karar |
+|---|---|---|
+| H1 | Harcayan 1.087 kişi (medyan 2,0 saat), harcamayan 1.641 kişi (medyan 1,5 saat); U = 1.119.318,5; p < 0,001; rank-biserial r = 0,255 | Desteklendi |
+| H2 | Kendall τ = 0,199; p < 0,001 (n = 2.728) | Desteklendi |
+| H3 | Harcama (log) için β = 0,230; p < 0,001; R² = 0,051 (düzeltilmiş 0,050) | Desteklendi |
+| H4 | Kendall τ = 0,201; p < 0,001 (n = 2.727) | Desteklendi |
+| H5 | Kendall τ = 0,105; p < 0,001 (n = 2.728) | Desteklendi (H4'ten zayıf) |
+
+Etchells vd. (2022) ön baskısında harcama ile problemli kumar ve aşırı oyun arasındaki Kendall korelasyonları 0,201 ve 0,105 olarak raporlanmıştır; bu projedeki değerler bunlarla örtüşmektedir. Bu bir bağımsız replikasyon değil, aynı veri üzerinde yapılan doğrulamadır. Ayrıntılar proje makalesindedir.
+
+Örnek çıktılar `ciktilar/` klasöründedir (`ozet_tablo.csv`, `sonuclar.json`, `h3_regresyon.csv`, `kutu_grafigi.png`, `pytest_ciktisi.txt`).
+
+![Günlük oyun süresi kutu grafiği](ciktilar/kutu_grafigi.png)
 
 ## Veri kaynağı
 
-Etchells, Morgan ve Quintana (2022) tarafından toplanan ve OSF'de açık erişime sunulan anket verisi kullanılmaktadır (2.728 oyuncu, 51 ülke).
+Etchells, Morgan ve Quintana (2022) tarafından toplanan ve OSF'de açık erişime sunulan anket verisi kullanılmaktadır (2.728 oyuncu, 51 ülke, Ekim 2020 – Mayıs 2021).
 
 - OSF: https://osf.io/2zhrm
 - DOI: 10.17605/OSF.IO/2ZHRM
 
-## Colab analizi
+OSF sayfasında veri için lisans belirtilmediğinden **ham veri bu depoda bulunmaz**. Analiz için `LootboxOSFdata.csv` dosyasını OSF'den kendiniz indirmeniz gerekir. Katılımcı kimlik numarası sütunu (`URN`) analiz öncesinde veriden çıkarılır; katılımcıları tanımlamaya yönelik hiçbir işlem yapılmaz.
 
-Analiz, `notebooks/lootbox_oyun_suresi_grafik.ipynb` dosyasında Google Colab ile yapılmıştır. Notebook, OSF'den indirilen orijinal `LootboxOSFdata.csv` dosyasını okur, katılımcıları son ayda loot box'a para harcayanlar (`Lootbox spend` > 0) ve harcamayanlar olarak ikiye ayırır, ardından günlük oyun süresini bu iki grup için karşılaştıran bir özet tablo ve kutu grafiği üretir. Bu aşama H1 hipotezinin ilk görsel incelemesidir.
+## Kurulum ve çalıştırma
 
-**Nasıl çalıştırılır:**
-1. `notebooks/lootbox_oyun_suresi_grafik.ipynb` dosyasını Google Colab'da aç.
-2. Veri bu depoda yer almaz. `LootboxOSFdata.csv` dosyasını https://osf.io/2zhrm adresinden indir.
-3. İlk hücreyi çalıştırıp indirdiğin CSV dosyasını seç, sonra hücreleri sırayla çalıştır.
+**Gereksinimler:** Python 3 (Google Colab'da Python 3.13 ile test edilmiştir).
 
-### Özet tablo
+```bash
+git clone https://github.com/ugurtokcan/Loot-Box-Harcamas-ile-Oynan-S-resi-ve-A-r-Oyun-Belirtileri-Aras-ndaki-li-ki
+cd Loot-Box-Harcamas-ile-Oynan-S-resi-ve-A-r-Oyun-Belirtileri-Aras-ndaki-li-ki
+pip install -r requirements.txt
+```
 
-| Grup | Kişi sayısı | Ortalama (saat/gün) | Medyan | Q1 | Q3 |
-|---|---|---|---|---|---|
-| Harcamayan | 1.641 | 2,06 | 1,5 | 1,0 | 2,5 |
-| Harcayan | 1.087 | 2,64 | 2,0 | 1,0 | 3,0 |
+`LootboxOSFdata.csv` dosyasını OSF'den indirdikten sonra analizi çalıştırın:
 
-### Kutu grafiği
+```bash
+python analiz.py --csv LootboxOSFdata.csv --cikti ciktilar
+```
 
-![Günlük oyun süresi kutu grafiği](docs/oyun_suresi_kutu_grafigi.png)
+Program özet tabloyu, H1–H5 sonuçlarını ve regresyon tablosunu ekrana yazar; ayrıca çıktı klasörüne `ozet_tablo.csv`, `sonuclar.json`, `h3_regresyon.csv` ve `kutu_grafigi.png` dosyalarını kaydeder.
 
-Grafik, loot box'a para harcayan ve harcamayan oyuncuların günlük oyun süresini yan yana gösterir. Harcayan grubun medyanı (2 saat) harcamayan gruptan (1,5 saat) biraz yüksektir, ancak iki grubun kutuları büyük ölçüde örtüşür ve her iki grupta da 20 saati aşan uç değerler vardır. Veri kesitsel ve öz bildirime dayalı olduğu için bu sonuç nedensellik değil, yalnızca olası bir ilişki gösterir.
+### Google Colab ile çalıştırma
+
+1. [Not defterini](https://colab.research.google.com/drive/1LRVrBwoAgUSFyDh3-xxNLihFjLF2CZ3f?usp=sharing) Google Colab'da açın.
+2. **Çalışma zamanı → Tümünü çalıştır**'ı seçin.
+3. İlk hücre istediğinde OSF'den indirdiğiniz `LootboxOSFdata.csv` dosyasını seçin.
+
+Not defteri özet tabloyu ve kutu grafiğini üretir, ardından bu depoyu indirerek `analiz.py` ile H1–H5 analizlerini ve PyTest testlerini çalıştırır.
+
+## Kullanılan kütüphaneler
+
+| Kütüphane | Kullanım amacı |
+|---|---|
+| pandas, numpy | Veri okuma, hazırlama ve özetleme |
+| scipy | Mann-Whitney U ve Kendall tau testleri |
+| statsmodels | Çoklu doğrusal regresyon (HC3 dayanıklı standart hatalar) |
+| matplotlib | Kutu grafiği |
+| pytest | Yazılım testleri |
+
+## Yazılım testleri
+
+Testler PyTest ile yazılmıştır (`tests/test_analiz.py`, 7 test). Çalıştırmak için:
+
+```bash
+python -m pytest -v
+```
+
+| Senaryo | Beklenen sonuç |
+|---|---|
+| Grup ayrımı ve özet tablo | 3 harcayan, 3 harcamayan; medyan ve ortalama doğru |
+| Eksik sütun | `ValueError` fırlatılır |
+| Mann-Whitney U (bilinen örnek) | U = 9, rank-biserial = 1, p = 0,05 |
+| Kendall tau | Tam sıralı veride +1, ters sıralıda −1 |
+| `URN` sütunu | Veriden çıkarılır |
+| Sütun adlarında gizli boşluk | Boşluklar temizlenir (gerçek OSF CSV'sinde karşılaşılan hata) |
+| Eksik değerli Kendall hesabı | Eksik satırlar çift olarak atılır |
+
+Örnek test çıktısı: `ciktilar/pytest_ciktisi.txt`.
 
 ## Literatür
 
@@ -56,33 +113,44 @@ Grafik, loot box'a para harcayan ve harcamayan oyuncuların günlük oyun süres
 
 ## UML diyagramları
 
+Diyagramlar yazılımın güncel durumunu yansıtır.
+
 ### 1. Use Case Diyagramı (Kullanım Durumu)
 
 ![Use Case Diyagramı](docs/diagrams/01_use_case_diyagrami.png)
 
-Diyagram, araştırma veri analiz sisteminin kullanıcılarını ve işlemlerini gösterir. Araştırmacı verinin içe aktarılması, temizlenmesi, ilişki analizi, literatürle kıyaslama ve raporlama işlemlerini yürütür; sonuçlara erişen kişi (öğretim üyesi) ise rapor ve GitHub deposunu inceler. Harici anket veritabanı (OSF) ve yayımlanmış çalışmalar sisteme veri ve karşılaştırma bulgusu sağlayan dış aktörlerdir.
+Sistemin iki aktörü vardır: araştırmacı veriyi yükler, hazırlar, hipotez testlerini yapar ve yazılım testlerini çalıştırır; sonuçlara erişen kişi (öğretim üyesi) özet tabloyu, grafiği ve hipotez sonuçlarını inceler. OSF veriyi sağlayan, yayımlanmış çalışmalar ise bulguların karşılaştırıldığı dış sistemlerdir.
 
 ### 2. Activity Diyagramı (Etkinlik)
 
 ![Activity Diyagramı](docs/diagrams/02_activity_diyagrami.png)
 
-Diyagram, analizin akışını anket verisinin içe aktarılmasından rapor oluşturmaya kadar gösterir. İki karar noktası vardır: veride eksik kayıt olup olmadığı ve ilişkinin anlamlı çıkıp çıkmadığı. Grafik ve rapor oluşturma işlemleri paralel yürür.
+Diyagram, `analiz.py` akışını gösterir: CSV yüklenir, gerekli sütunlar kontrol edilir (eksikse hata verilir), `URN` çıkarılıp gruplar oluşturulur ve özet tablo üretilir. Hipotez testleri ile kutu grafiği paralel çalışır. İlişkinin anlamlı olup olmadığına göre yorum yapılır, bulgular literatürle karşılaştırılır ve sonuçlar kaydedilir.
 
 ### 3. Class Diyagramı (Sınıf)
 
 ![Class Diyagramı](docs/diagrams/03_class_diyagrami.png)
 
-Diyagram, projenin temel sınıflarını veri ve analiz olarak iki katmanda gösterir: `Katilimci` ve `AnketVerisi` veriyi, `Hipotez`, `IstatistikselTest` (Mann-Whitney U, Kendall, regresyon alt sınıflarıyla), `Sonuc`, `LiteraturKaynagi` ve `Rapor` ise analiz sürecini temsil eder. Sınıflar bileşim, kalıtım, toplama ve bağımlılık ilişkileriyle bağlanmıştır.
+Kod fonksiyon tabanlı olduğundan sınıflar Python modülleridir: `veri` (yükleme ve hazırlama), `hipotezler` (H1–H5 testleri) ve `analiz` (bunları çağırıp çıktı üreten program). `hipotezler`, `veri` modülündeki sütun sabitlerini kullanır. `test_analiz` iki modülü de test eder.
 
 ## Klasör yapısı
 
 ```
 .
 ├── README.md
+├── analiz.py                 # komut satırı programı
+├── requirements.txt          # gerekli kütüphaneler
+├── src/
+│   └── lootbox_analiz/
+│       ├── __init__.py
+│       ├── veri.py           # veri yükleme ve hazırlama
+│       └── hipotezler.py     # H1-H5 testleri
+├── tests/
+│   └── test_analiz.py        # PyTest testleri
+├── ciktilar/                 # örnek çıktılar
 ├── notebooks/
 │   └── lootbox_oyun_suresi_grafik.ipynb
 └── docs/
-    ├── oyun_suresi_kutu_grafigi.png
     └── diagrams/
         ├── 01_use_case_diyagrami.png
         ├── 02_activity_diyagrami.png
