@@ -1,15 +1,16 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
 cachedir: .pytest_cache
-rootdir: /home/claude/proj
+rootdir: /content/Loot-Box-Harcamas-ile-Oynan-S-resi-ve-A-r-Oyun-Belirtileri-Aras-ndaki-li-ki
 plugins: platformdirs-4.13.5, anyio-4.15.1
-collecting ... collected 6 items
+collecting ... collected 7 items
 
-tests/test_analiz.py::test_grup_ayrimi_ve_ozet PASSED                    [ 16%]
-tests/test_analiz.py::test_eksik_sutun_hata_verir PASSED                 [ 33%]
-tests/test_analiz.py::test_mann_whitney_bilinen_ornek PASSED             [ 50%]
-tests/test_analiz.py::test_kendall_tam_iliski PASSED                     [ 66%]
-tests/test_analiz.py::test_urn_sutunu_atilir PASSED                      [ 83%]
+tests/test_analiz.py::test_grup_ayrimi_ve_ozet PASSED                    [ 14%]
+tests/test_analiz.py::test_eksik_sutun_hata_verir PASSED                 [ 28%]
+tests/test_analiz.py::test_mann_whitney_bilinen_ornek PASSED             [ 42%]
+tests/test_analiz.py::test_kendall_tam_iliski PASSED                     [ 57%]
+tests/test_analiz.py::test_urn_sutunu_atilir PASSED                      [ 71%]
+tests/test_analiz.py::test_sutun_adlarindaki_bosluklar_temizlenir PASSED [ 85%]
 tests/test_analiz.py::test_kendall_eksik_degeri_atar PASSED              [100%]
 
-============================== 6 passed in 1.23s ===============================
+============================== 7 passed in 1.73s ===============================
